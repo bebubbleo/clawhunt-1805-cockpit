@@ -1,0 +1,14 @@
+services:
+  cockpit:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DB_PATH: "/data/app.db"
+    volumes:
+      - cockpit-data:/data
+
+volumes:
+  cockpit-data:
